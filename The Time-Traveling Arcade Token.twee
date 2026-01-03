@@ -1,0 +1,323 @@
+:: StoryTitle
+The Time-Traveling Arcade Token
+
+
+:: StoryData
+{
+  "ifid": "04DFFECA-1BE8-4816-922F-A7EEE9633864",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Untitled Passage",
+  "zoom": 1
+}
+
+
+:: \ DinoStart {"position":"425,350","size":"100,100"}
+\:: Pet1
+The dinosaur chirps happily.
+<img src="3.png" width="150" heigh"150">
+[[Follow it -> Nest1]]
+
+
+
+\:: Run1
+A loud roar echoes behind you.
+[[Hide -> Hide1]]
+
+
+[[Use the token -> Return1]]
+
+
+
+\:: JungleExplore
+You find a mysterious stone door.
+[[Open door -> Temple1]]
+
+
+
+
+:: \ Hide1 {"position":"250,575","size":"100,100"}
+You hide behind a tree.
+The T-rex walks past.
+[[Sneak away -> JungleExit]]
+
+
+
+:: \ Jungle1 {"position":"625,250","size":"100,100"}
+You’re in a prehistoric jungle.
+<img src="2.png" width="150" heigh"150">
+wo portals appear:
+[[Enter Dinosaur World -> DinoStart]]
+
+
+[[Enter Medieval World -> KnightStart]]
+
+
+[[Check glowing token -> TokenCheck]]
+
+
+
+:: \ JungleExit {"position":"125,700","size":"100,100"}
+ENDING 2 — Safe Escape
+
+
+:: \ JungleExplore {"position":"825,550","size":"100,100"}
+You find a mysterious stone door.
+[[Open door -> Temple1]]
+
+
+
+
+
+:: \ KnightPath {"position":"362.5,825","size":"100,100"}
+The knight leads you to a glowing time rift.
+[[Enter rift -> RiftEnd]]
+
+
+[[Turn back -> KnightStart]]
+
+
+
+:: \ KnightStart {"position":"625,375","size":"100,100"}
+\:: KnightStart
+You appear in a medieval village.
+<img src="4.png" width="150" heigh"150">
+[[Follow a knight -> KnightPath]]
+
+
+[[Enter market -> Market1]]
+
+
+
+\:: KnightPath
+The knight leads you to a glowing time rift.
+[[Enter rift -> RiftEnd]]
+
+
+[[Turn back -> KnightStart]]
+
+
+
+\:: Market1
+You explore stalls filled with armor and potions.
+[[Buy a sword -> Sword1]]
+
+
+[[Leave market -> KnightStart]]
+
+
+
+
+
+:: \ Market1 {"position":"487.5,825","size":"100,100"}
+You explore stalls filled with armor and potions.
+[[Buy a sword -> Sword1]]
+
+
+[[Leave market -> KnightStart]]
+
+
+
+:: \ Nest1 {"position":"112.5,575","size":"100,100"}
+The baby dinosaur brings you to its family.
+ENDING 1 — Dino Friend
+
+
+
+:: \ Pet1 {"position":"300,700","size":"100,100"}
+The dinosaur chirps happily.
+(Insert baby dino image here)
+[[Follow it -> Nest1]]
+
+
+
+:: \ Random1 {"position":"975,550","size":"100,100"}
+\:: Random1
+The world shifts—
+→ [[SpaceArcade]]
+
+
+
+:: \ Return1 {"position":"425,550","size":"100,100"}
+The token glows—
+→ [[ArcadeReturn]]
+
+
+
+:: \ RiftEnd {"position":"612.5,825","size":"100,100"}
+The rift swallows you.
+ENDING 4 — Lost in Time
+
+
+
+:: \ Run1 {"position":"500,675","size":"100,100"}
+A loud roar echoes behind you.
+[[Hide -> Hide1]]
+
+
+[[Use the token -> Return1]]
+
+
+
+:: \ Sword1 {"position":"737.5,825","size":"100,100"}
+People cheer as you raise the sword.
+ENDING 3 — Legendary Knight
+
+
+
+:: \ Temple1 {"position":"725,575","size":"100,100"}
+Inside is an ancient arcade console.
+(Insert glowing console image here)
+[[Activate console -> TempleEnd]]
+
+
+
+:: \ TempleEnd {"position":"900,825","size":"100,100"}
+Inside is an ancient arcade console.
+(Insert glowing console image here)
+[[Activate console -> TempleEnd]]
+
+
+
+
+
+:: \ TokenCheck {"position":"850,375","size":"100,100"}
+The token pulses.
+[[Let it choose a world for you -> Random1]]
+<img src="5.png" width="150" heigh"150">
+
+
+
+\:: Random1
+The world shifts—
+→ [[SpaceArcade]]
+A baby dinosaur waddles toward you.
+[[Pet it -> Pet1]]
+
+
+[[Run away -> Run1]]
+
+
+[[Explore jungle -> JungleExplore]]
+
+
+
+
+
+
+
+:: ArcadeReturn {"position":"225,825","size":"100,100"}
+You wake up back in the arcade.
+ENDING 6 — Back Home
+
+
+
+:: SpaceArcade {"position":"925,700","size":"100,100"}
+You float in a cosmic arcade world.
+ENDING 5 — Cosmic Player
+
+
+
+:: Untitled Passage {"position":"625,125","size":"100,100"}
+You win a shiny golden arcade token.
+ As soon as you touch it, you’re pulled inside the machine.
+<img src="1.png" width="150" height="150">
+→ [[Wake up -> Jungle1]]
+
+
+
+:: StoryStylesheet [stylesheet]
+/* Time-Travel Arcade CSS */
+
+/* variables */
+:root{
+  --bg:#06030a;
+  --panel:#0b0710;
+  --neon1:#ff5fb4;   /* neon pink */
+  --neon2:#5df0ff;   /* neon cyan */
+  --neon3:#ffd66b;   /* neon yellow */
+  --text:#f7f3ff;
+  --muted:#cfc8df;
+  --rounded:10px;
+  --arcade-font: "Press Start 2P", "Courier New", monospace;
+}
+
+/* page background (subtle grid) */
+body {
+  min-height:100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color:var(--text);
+  background: radial-gradient(circle at 10% 10%, rgba(93,240,255,0.02), transparent 10%),
+              linear-gradient(180deg, #07020a 0%, #06030a 100%);
+  padding:1rem;
+}
+
+/* arcade cabinet frame */
+.arcade {
+  background: linear-gradient(180deg, rgba(10,6,16,0.95), rgba(0,0,0,0.6));
+  border-radius:12px;
+  padding:1rem;
+  border: 3px solid rgba(255,95,180,0.04);
+  box-shadow: 0 16px 40px rgba(3,3,6,0.6);
+}
+
+/* neon title */
+.neon-title {
+  font-family: var(--arcade-font);
+  font-size:1.05rem;
+  letter-spacing:0.06em;
+  color:var(--neon1);
+  text-shadow:
+    0 0 6px rgba(255,95,180,0.6),
+    0 0 20px rgba(93,240,255,0.06);
+}
+
+/* token image */
+.token-img {
+  width:120px;
+  height:auto;
+  border-radius:8px;
+  box-shadow: 0 8px 28px rgba(93,240,255,0.08);
+  border:2px solid rgba(93,240,255,0.06);
+}
+
+/* level buttons styled like arcade buttons */
+.level-btn {
+  display:inline-block;
+  padding:0.55rem 0.9rem;
+  border-radius:999px;
+  background: linear-gradient(180deg, rgba(93,240,255,0.16), rgba(255,95,180,0.06));
+  color:#06030a;
+  font-weight:800;
+  margin:0.35rem;
+  text-decoration:none;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.6), 0 0 12px rgba(93,240,255,0.04);
+}
+
+/* retro console text */
+.console {
+  font-family: "Courier New", monospace;
+  background:#08030b;
+  color:var(--neon2);
+  padding:0.7rem;
+  border-radius:8px;
+  border:1px solid rgba(93,240,255,0.06);
+}
+
+/* slow flicker animation (retro) */
+@keyframes retroFlicker {
+  0% { opacity:1; transform:translateY(0); }
+  50% { opacity:0.92; transform:translateY(-1px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+.flicker { animation: retroFlicker 2.2s infinite; }
+
+/* instruction box */
+.arcade-note {
+  background: rgba(255,255,255,0.02);
+  color:var(--muted);
+  padding:0.6rem;
+  border-radius:8px;
+  margin-top:0.6rem;
+}
+
